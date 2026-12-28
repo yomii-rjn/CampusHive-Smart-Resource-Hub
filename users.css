@@ -1,0 +1,480 @@
+*{
+    animation: fadeIn 0.50s ease forwards
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  } 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+
+    color: rgb(2, 10, 82);
+
+    background: linear-gradient(-45deg, #020b5e, #1c3a9b, #0026a5, #748df1);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite, zoomBg 20s ease-in-out infinite;
+}
+
+
+
+@keyframes zoomBg {
+    0% { background-size: 400% 400%; }
+    50% { background-size: 450% 450%; }
+    100% { background-size: 400% 400%; }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+
+
+.sidebar {
+    width: 100px;
+    height: 100vh;
+    background: transparent;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+     z-index: 1000;
+
+}
+
+.profile {
+    margin-top: 90px;
+    margin-bottom: 20px;
+    position: relative;
+    cursor: pointer;
+    margin-left:40px;
+}
+
+.profile-icon {
+    font-size: 22px;
+    color: white;
+}
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 150px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.profile-dropdown a:hover {
+    background: #1c3a9b;
+    color: white;
+}
+
+.profile-dropdown a.logout:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.profile:hover .profile-dropdown {
+    display: block;
+}
+
+.icon{
+    
+    width: 50px;
+    height: 50px;
+    color: #fdacac;
+    background: #102869;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     margin: 60px 0 0 25px; 
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+     margin: 10px 0 0 25px; 
+     margin-top: 60px;
+    
+    
+}
+
+.menu li a {
+     color: white;
+    text-decoration: none;
+    display: block;
+    font-size: 22px;
+    padding: 15px; /* 🔥 THIS IS THE FIX */
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.menu li {
+    padding: 0px;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+
+.menu li a:hover {
+  background: rgba(255, 255, 255, 0.25);
+    transform: translateX(6px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.menu li a::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 120%;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+/* show on hover */
+.menu li a:hover::after {
+    opacity: 1;
+    left: 140%;
+}
+
+
+.main-content {
+    margin-left: 110px;
+    margin-right: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: auto;
+    flex: 1;
+    box-sizing: border-box;
+    margin-top: 4vh;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    scroll-behavior: smooth;
+
+    height: 100vh;        /* 🔥 important */
+    overflow-y: auto; 
+
+   
+}
+.main-content h1 {
+    position:absolute;
+    top: 30px;
+    left:160px;
+    
+    font-size: 47px;
+   
+
+    background: linear-gradient(90deg, #355081, #343ca5, #0e4392, #a9b9da);
+    background-size: 300% 300%;
+    text-shadow: 0 0 10px rgba(0, 89, 255, 0.4);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: textGradientMove 6s ease infinite;
+}
+
+@keyframes textGradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.User-management {
+    margin-top: 130px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+    width: 100%;          
+    max-width: 1200px;    
+    margin-left: 5%;  
+}
+
+.User-management h4 {
+    text-align: center;
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.User-management table {
+    width: 100%; border-collapse: collapse; 
+    overflow: hidden; 
+    border-radius: 10px;
+}
+
+
+.User-management th {
+    background: #0f2c59;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: 500;
+    font-size: 14px;
+
+    background: linear-gradient(-45deg, #020b5e, #1c3a9b, #093be0, #1d2c68);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite, zoomBg 20s ease-in-out infinite;
+}
+
+
+.User-management td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #2c1212;
+}
+
+.User-management tr:hover td {
+    background: rgba(15, 44, 89, 0.12);
+    transform: scale(1.01);
+    transition: 0.2s ease;
+}
+
+
+/* container spacing */
+td {
+    text-align: center;
+}
+
+/* base button style */
+td button {
+    border: none;
+    padding: 6px 12px;
+    margin: 2px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* edit button */
+.edit {
+    background-color: #007bff;
+    color: white;
+}
+
+.edit:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* delete button */
+.delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete:hover {
+    background-color: #a71d2a;
+    transform: scale(1.05);
+}
+
+
+.btn-update {
+    background: #4d85ff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+.update-user {
+    position: fixed; /* 🔥 para lumutang sa screen */
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 320px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    z-index: 9999; /* 🔥 para nasa ibabaw lahat */
+}
+
+/* INPUT FIELDS (FIXED SELECTORS) */
+.update-user input[type="text"],
+.update-user input[type="email"],
+.update-user input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+/* FOCUS EFFECT */
+.update-user input:focus {
+    border-color: #4d85ff;
+    box-shadow: 0 0 6px rgba(77, 133, 255, 0.3);
+}
+
+/* BUTTON STYLE */
+.update-user button  {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+
+    background: linear-gradient(270deg, #002c8b, #4d85ff, #1e3c72);
+    background-size: 600% 600%;
+    animation: buttonGradient 6s ease infinite;
+
+    transition: 0.2s ease;
+}
+
+/* CANCEL BUTTON */
+.update-user .btn-canc {
+   background: linear-gradient(270deg, #002c8b, #4d85ff, #1e3c72);
+    background-size: 600% 600%;
+    animation: buttonGradient 6s ease infinite;
+
+    transition: 0.2s ease;
+}
+
+/* HOVER */
+.update-user button:hover {
+    transform: scale(1.02);
+}
+
+/* ANIMATION */
+@keyframes buttonGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.search {
+    display: flex;
+    align-items: center;
+
+    width: 280px;
+    height: 45px;
+
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 6px 10px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+
+    position: relative;
+    top: 90px;
+    left: 140vh;
+
+    z-index: 9999;
+
+    animation: fadeIn 1s ease forwards;
+}
+
+
+.search form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 6px; /* spacing between input and button */
+}
+
+.search button {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+    background: #4a90e2;
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: 0.3s;
+
+    flex-shrink: 0; /* 🔥 prevents dropping down */
+}
+
+.search button:hover {
+    background: #357ABD;
+    transform: scale(1.05);
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
